@@ -28,11 +28,12 @@ var (
 	styleRelic  = lipgloss.NewStyle().Foreground(lipgloss.Color("#82AD6A"))
 
 	// Socket colours
-	styleSocketR = lipgloss.NewStyle().Foreground(lipgloss.Color("#EF5350"))
-	styleSocketG = lipgloss.NewStyle().Foreground(lipgloss.Color("#66BB6A"))
-	styleSocketB = lipgloss.NewStyle().Foreground(lipgloss.Color("#90CAF9"))
-	styleSocketW = lipgloss.NewStyle().Foreground(lipgloss.Color("#F5F5F5"))
-	styleSocketA = lipgloss.NewStyle().Foreground(lipgloss.Color("#78909C"))
+	styleSocketR       = lipgloss.NewStyle().Foreground(lipgloss.Color("#EF5350"))
+	styleSocketG       = lipgloss.NewStyle().Foreground(lipgloss.Color("#66BB6A"))
+	styleSocketB       = lipgloss.NewStyle().Foreground(lipgloss.Color("#90CAF9"))
+	styleSocketW       = lipgloss.NewStyle().Foreground(lipgloss.Color("#F5F5F5"))
+	styleSocketA       = lipgloss.NewStyle().Foreground(lipgloss.Color("#78909C"))
+	styleSocketDefault = lipgloss.NewStyle()
 
 	// Implicit mods
 	styleImplicitLabel = lipgloss.NewStyle().Foreground(lipgloss.Color("#9575CD"))
@@ -44,7 +45,7 @@ func WriteTable(w io.Writer, items []gear.EquippedItem) {
 	for _, ei := range items {
 		writeCard(w, ei)
 	}
-	fmt.Fprintln(w, styleHeader.Render(strings.Repeat("-", displayWidth)))
+	fmt.Fprintln(w, styleHeader.Render(strings.Repeat("━", displayWidth)))
 }
 
 func writeCard(w io.Writer, ei gear.EquippedItem) {
@@ -140,7 +141,7 @@ func socketStyle(color string) lipgloss.Style {
 	case "A":
 		return styleSocketA
 	default:
-		return lipgloss.NewStyle()
+		return styleSocketDefault
 	}
 }
 

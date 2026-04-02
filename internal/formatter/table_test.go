@@ -43,8 +43,8 @@ func TestWriteTable_NonEmpty(t *testing.T) {
 func TestWriteTable_ContainsSeparator(t *testing.T) {
 	var sb strings.Builder
 	formatter.WriteTable(&sb, []gear.EquippedItem{})
-	if !strings.Contains(sb.String(), "---") {
-		t.Error("output missing separator line")
+	if !strings.Contains(sb.String(), "━━━") {
+		t.Errorf("output missing separator: %s", sb.String())
 	}
 }
 
