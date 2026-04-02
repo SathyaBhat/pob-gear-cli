@@ -1,6 +1,7 @@
 package formatter_test
 
 import (
+	"os"
 	"strings"
 	"testing"
 
@@ -8,6 +9,13 @@ import (
 	"github.com/sathyabhat/pobb-gear/internal/gear"
 	"github.com/sathyabhat/pobb-gear/internal/parser"
 )
+
+// TestMain disables lipgloss colours so string assertions work without
+// stripping ANSI escape sequences.
+func TestMain(m *testing.M) {
+	os.Setenv("NO_COLOR", "1")
+	os.Exit(m.Run())
+}
 
 func makeItem(name, base string, rarity parser.Rarity, sockets, levelReq int, explicits ...string) *parser.ParsedItem {
 	var s []parser.Socket
@@ -48,7 +56,7 @@ func TestWriteTable_ContainsSlotName(t *testing.T) {
 	formatter.WriteTable(&sb, items)
 	out := sb.String()
 
-	if !strings.Contains(out, "Body Armour") {
+	if !strings.Contains(out, "BODY ARMOUR") {
 		t.Errorf("output missing slot name: %s", out)
 	}
 }
@@ -97,7 +105,7 @@ func TestWriteTable_ContainsSockets(t *testing.T) {
 	formatter.WriteTable(&sb, []gear.EquippedItem{{Slot: "Body Armour", Item: it}})
 	out := sb.String()
 
-	if !strings.Contains(out, "B-B-B-B-B-B") {
+	if !strings.Contains(out, "B━B━B━B━B━B") {
 		t.Errorf("output missing socket string: %s", out)
 	}
 }
@@ -157,10 +165,10 @@ func TestWriteTable_MultipleItems(t *testing.T) {
 	formatter.WriteTable(&sb, items)
 	out := sb.String()
 
-	if !strings.Contains(out, "Helmet") {
+	if !strings.Contains(out, "HELMET") {
 		t.Error("missing Helmet slot")
 	}
-	if !strings.Contains(out, "Body Armour") {
+	if !strings.Contains(out, "BODY ARMOUR") {
 		t.Error("missing Body Armour slot")
 	}
 }
