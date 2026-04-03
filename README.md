@@ -6,9 +6,12 @@ A CLI tool that decodes a [Path of Building Community](https://github.com/PathOf
 
 - Decodes PoB share codes (URL-safe base64 + zlib-compressed XML)
 - Displays equipped items in slot order (Helmet → Body Armour → Gloves → Boots → Weapons → Jewellery → Flasks)
-- Shows item name, base type, socket/link layout, stat requirements, and all affixes
+- Shows item name, base type, rarity, item level, socket/link layout, stat requirements, and all affixes
 - Strips PoB-internal tags (`{crafted}`, `{range:…}`, `{variant:…}`) from mod lines
-- Marks implicit mods, corrupted items, and influenced items
+- Filters mods by the item's selected variant (e.g. PoE 1 vs PoE 2 stats)
+- Marks implicit mods with `(implicit)`, separates them from explicit mods with a divider
+- Marks corrupted and mirrored items
+- Prompts interactively when a build has multiple item sets (e.g. Act 1-10, Midgame, Endgame)
 
 ## Requirements
 
@@ -42,25 +45,44 @@ pobb-gear -file <path/to/code.txt>
 pobb-gear <POB_CODE>
 ```
 
-### Example
+### Item set selection
+
+When a build has multiple item sets, `pobb-gear` prompts you to choose one before displaying gear. The active set is marked with `*` and selected by default:
 
 ```
-$ pobb-gear -code <your PoB share code>
+Multiple item sets found:
+    1. Act 1-10
+    2. Midgame
+  * 3. Endgame
+Select item set [3]:
+```
 
-----------------------------------------------------------------------------------------------------
-SLOT            ITEM                                      SOCKETS        REQUIREMENTS
-----------------------------------------------------------------------------------------------------
-Helmet          Gloom Visor (Bone Circlet)                B-R G          Lv30 Str25 Dex15
-                  (implicit) +(20-30) to maximum Energy Shield
-                  +80 to maximum Life
-                  +35% to Cold Resistance
+Use `-set N` to skip the prompt and select by 1-based index directly.
 
-Body Armour     Shavronne's Wrappings (Occultist's Vest)  B-B-B-B-B-B    Lv62
-                  +(1-4) to Level of Socketed Gems
-                  Socketed Gems are Supported by Level 30 Blasphemy
-                  Corrupted
+### Example output
 
-----------------------------------------------------------------------------------------------------
+```
+$ pobb-gear -file build.txt
+
+--- Helmet ------------------------------------------------------------------
+  High Budget Helmet (Divine Crown)
+  Rare · iLv84 · B-B-B-B · Lv84
+  (implicit) Adds (9-12) to (19-22) Physical Damage to Spells
+  (implicit) 6% of Physical Damage from Hits taken as Fire Damage
+  ----------------------------------------------------------------------------
+  +50 to Strength
+  +80 to maximum Life
+  +35% to Cold Resistance
+  Enemies you Kill have a 15% chance to Explode
+
+--- Body Armour -------------------------------------------------------------
+  Shavronne's Wrappings (Occultist's Vestment)
+  Unique · iLv62 · B-B-B-B-B-B · Lv62
+  +(1-4) to Level of Socketed Gems
+  Socketed Gems are Supported by Level 30 Blasphemy
+  Corrupted
+
+--------------------------------------------------------------------------------
 ```
 
 ### Flags
@@ -69,6 +91,7 @@ Body Armour     Shavronne's Wrappings (Occultist's Vest)  B-B-B-B-B-B    Lv62
 |------|-------------|
 | `-code` | Path of Building share code (inline) |
 | `-file` | Path to a plain text file containing the share code |
+| `-set N` | Select item set by 1-based index without prompting |
 
 ## Project structure
 

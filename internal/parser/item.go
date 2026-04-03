@@ -128,7 +128,7 @@ func ParseItem(raw string) (*ParsedItem, error) {
 	implicitCount := -1
 	implicitsDone := false
 	implicitLinesTotal := 0 // counts all implicit-budget lines including filtered variants
-	selectedVariant := 0   // 0 = no filtering
+	selectedVariant := 0    // 0 = no filtering
 
 	// Process all sections. Items stored in PoB's flat format have no "--------"
 	// separators, so everything lives in sections[0]. Sectioned (clipboard) format
