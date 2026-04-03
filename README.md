@@ -41,6 +41,7 @@ make build
 ```
 pobb-gear -code <POB_CODE>
 pobb-gear -file <path/to/code.txt>
+pobb-gear -url <pobb.in URL>
 # or pass the code as a positional argument
 pobb-gear <POB_CODE>
 ```
@@ -91,6 +92,7 @@ $ pobb-gear -file build.txt
 |------|-------------|
 | `-code` | Path of Building share code (inline) |
 | `-file` | Path to a plain text file containing the share code |
+| `-url` | URL to a pobb.in build |
 | `-set N` | Select item set by 1-based index without prompting |
 
 ## Project structure

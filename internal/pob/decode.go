@@ -1,5 +1,6 @@
 // Package pob handles decoding of Path of Building Community Fork build codes.
 // A PoB code is a URL-safe base64-encoded, zlib-deflate-compressed XML document.
+// A PoB code can also be acquired via a pobb.in URL.
 package pob
 
 import (
@@ -50,7 +51,7 @@ func Decode(code string) (*Build, error) {
 	return &build, nil
 }
 
-// decodes pobb.in URLs by calling the apt pobb.in API to retrieve the base64-encoded code
+// DecodeURL fetches a pobb.in URL by calling the pobb.in API to retrieve the base64-encoded code.
 func DecodeURL(url string) (string, error) {
 	parts := strings.Split(url, "/")
 	if len(parts) < 2 {
