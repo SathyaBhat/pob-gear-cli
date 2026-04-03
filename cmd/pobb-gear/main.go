@@ -18,6 +18,7 @@ const usage = `pobb-gear – display Path of Building gear in a copy-friendly ta
 Usage:
   pobb-gear -code <POB_CODE>
   pobb-gear -file <path/to/code.txt>
+  pobb-gear -url <pobb.in URL>
   pobb-gear <POB_CODE>
 
 Flags:
@@ -26,9 +27,11 @@ Flags:
 func main() {
 	var code string
 	var file string
+	var url string
 	var setFlag int
 	flag.StringVar(&code, "code", "", "Path of Building share code")
 	flag.StringVar(&file, "file", "", "Path to a file containing the PoB share code")
+	flag.StringVar(&url, "url", "", "URL to a pobb.in build")
 	flag.IntVar(&setFlag, "set", 0, "Item set number to display (1-based); prompts if omitted and multiple sets exist)")
 	flag.Usage = func() {
 		fmt.Fprint(os.Stderr, usage)
@@ -44,6 +47,16 @@ func main() {
 			os.Exit(1)
 		}
 		code = strings.TrimSpace(string(raw))
+	}
+
+	// Read code from URL if -url was given
+	if url != "" {
+		var err error
+		code, err = pob.DecodeURL(url)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error decoding URL %q: %v\n", url, err)
+			os.Exit(1)
+		}
 	}
 
 	// Allow the code as a positional argument too
