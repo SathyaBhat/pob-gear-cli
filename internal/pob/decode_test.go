@@ -142,3 +142,30 @@ func TestDecode_EmptyCode(t *testing.T) {
 		t.Fatal("expected error for empty code, got nil")
 	}
 }
+
+func TestDecodeURL_InvalidURL(t *testing.T) {
+	_, err := pob.DecodeURL("invalid-url-without-slash")
+	if err == nil {
+		t.Fatal("expected error for invalid URL without slash, got nil")
+	}
+}
+
+func TestDecodeURL_ValidURL(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test in short mode")
+	}
+
+	// Use an actual pobb.in URL to verify the HTTP fetch logic
+	code, err := pob.DecodeURL("https://pobb.in/a5EbXpgyat0q")
+	if err != nil {
+		t.Fatalf("DecodeURL() error = %v", err)
+	}
+	if len(code) == 0 {
+		t.Error("DecodeURL() returned empty code")
+	}
+
+	// Ensure the returned text is somewhat valid (contains base64/zlib payload or at least some length)
+	if !strings.HasPrefix(code, "eN") && len(code) < 50 {
+		t.Errorf("DecodeURL() returned unexpectedly short or invalid code: %v", code)
+	}
+}
