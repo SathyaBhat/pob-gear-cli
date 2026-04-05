@@ -1,6 +1,6 @@
 # pobb-gear
 
-A CLI tool that decodes a [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) share code and prints the build's equipped gear in a clean, copy-friendly table.
+A CLI tool that decodes a [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) share code or Path of Building Bin (pobb.in) links and prints the build's equipped gear in a clean, copy-friendly table.
 
 ## Features
 
@@ -12,6 +12,9 @@ A CLI tool that decodes a [Path of Building Community](https://github.com/PathOf
 - Marks implicit mods with `(implicit)`, separates them from explicit mods with a divider
 - Marks corrupted and mirrored items
 - Prompts interactively when a build has multiple item sets (e.g. Act 1-10, Midgame, Endgame)
+
+<img width="1502" height="1832" alt="image" src="https://github.com/user-attachments/assets/6a69b8fb-adf1-4099-b481-463724162193" />
+
 
 ## Requirements
 
@@ -59,32 +62,6 @@ Select item set [3]:
 ```
 
 Use `-set N` to skip the prompt and select by 1-based index directly.
-
-### Example output
-
-```
-$ pobb-gear -file build.txt
-
---- Helmet ------------------------------------------------------------------
-  High Budget Helmet (Divine Crown)
-  Rare · iLv84 · B-B-B-B · Lv84
-  (implicit) Adds (9-12) to (19-22) Physical Damage to Spells
-  (implicit) 6% of Physical Damage from Hits taken as Fire Damage
-  ----------------------------------------------------------------------------
-  +50 to Strength
-  +80 to maximum Life
-  +35% to Cold Resistance
-  Enemies you Kill have a 15% chance to Explode
-
---- Body Armour -------------------------------------------------------------
-  Shavronne's Wrappings (Occultist's Vestment)
-  Unique · iLv62 · B-B-B-B-B-B · Lv62
-  +(1-4) to Level of Socketed Gems
-  Socketed Gems are Supported by Level 30 Blasphemy
-  Corrupted
-
---------------------------------------------------------------------------------
-```
 
 ### Flags
 
